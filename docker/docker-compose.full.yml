@@ -1,0 +1,85 @@
+# docker/docker-compose.full.yml
+# Starts ALL GhostCopilot backend services in one command.
+# Usage: docker compose -f docker/docker-compose.full.yml up -d
+#
+# Services:
+#   ghostcopilot-asr       → ws://localhost:9000/v1/realtime
+#   ghostcopilot-llm       → http://localhost:8001/v1
+#   ghostcopilot-vision    → http://localhost:9001  (optional)
+#   ghostcopilot-orch      → http://localhost:8000 + ws://localhost:8000/ws
+
+version: "3.9"
+
+services:
+  # ── ASR: Parakeet TDT via NeMo ──────────────────────────────
+  ghostcopilot-asr:
+    image: nvcr.io/nvidia/nemo:24.05
+    container_name: ghostcopilot-asr
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./services/asr/asr_server.py:/app/asr_server.py
+      - asr-model-cache:/root/.cache/huggingface
+    environment:
+      - ASR_MODEL=${ASR_MODEL:-nvidia/parakeet-tdt-0.6b-v3}
+    command: python /app/asr_server.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # ── LLM: vLLM OpenAI-compatible ─────────────────────────────
+  ghostcopilot-llm:
+    image: vllm/vllm-openai:latest
+    container_name: ghostcopilot-llm
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    volumes:
+      - llm-model-cache:/root/.cache/huggingface
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    command: >
+      --model ${LLM_MODEL:-Qwen/Qwen3-8B}
+      --quantization ${LLM_QUANTIZATION:-fp8}
+      --port 8001 --host 0.0.0.0
+      --max-model-len 32768
+      --enable-chunked-prefill
+      --gpu-memory-utilization 0.90
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    depends_on:
+      - ghostcopilot-asr
+
+  # ── Orchestrator: FastAPI Python service ─────────────────────
+  ghostcopilot-orch:
+    build:
+      context: ./services/orchestrator
+      dockerfile: Dockerfile
+    container_name: ghostcopilot-orch
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config/.env:/app/.env
+    environment:
+      - ORCHESTRATOR_PORT=8000
+      - LLM_PORT=8001
+      - ASR_PORT=9000
+      - GHOST_ENV=${GHOST_ENV:-development}
+    depends_on:
+      - ghostcopilot-llm
+
+volumes:
+  asr-model-cache:
+  llm-model-cache:

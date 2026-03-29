@@ -1,0 +1,53 @@
+ALEX JORDAN
+alex.jordan@email.com  |  github.com/alexjordan  |  linkedin.com/in/alexjordan  |  (555) 867-5309
+
+SUMMARY
+Results-driven Software Engineer with 5+ years of experience designing and delivering high-performance
+distributed systems, real-time data pipelines, and cloud-native microservices. Adept at full-stack
+development, with deep expertise in Python, Go, and TypeScript. Passionate about developer tooling,
+low-latency systems, and making complex technology accessible through elegant APIs.
+
+TECHNICAL SKILLS
+Languages:    Python (expert), Go, TypeScript, Rust, Java, C++
+Frameworks:   FastAPI, React, gRPC, Node.js, Electron, SQLAlchemy
+Databases:    PostgreSQL, SQLite, Redis, Elasticsearch, Chroma (vector)
+Cloud:        AWS (EC2, S3, Lambda, RDS, ECS), GCP (GKE, Cloud Run), Docker, Kubernetes
+ML/AI:        PyTorch, ONNX, Hugging Face Transformers, LangChain, vLLM
+Tools:        Git, GitHub Actions, Terraform, Prometheus, Grafana, Datadog
+
+EXPERIENCE
+
+Senior Software Engineer — AcmeCorp, San Francisco, CA                  Mar 2022 – Present
+• Designed a real-time audio transcription service using NVIDIA NeMo, cutting latency from 1.2s
+  to 320ms for a 10-second audio window; served 8,000 concurrent users in production.
+• Led migration of a monolithic Python service to 12 FastAPI microservices, reducing deployment
+  cycle time by 60% and increasing fault isolation significantly.
+• Built a vector search pipeline (Chroma + sentence-transformers) for semantic code search,
+  improving developer retrieval precision from 42% to 87%.
+• Mentored 4 junior engineers, conducted weekly architecture reviews, and drove adoption of
+  automated integration testing across 3 teams.
+
+Software Engineer — NovaTech Labs, Austin, TX                           Jun 2019 – Feb 2022
+• Implemented a WebSocket-based streaming inference server (Rust + Tokio) delivering sub-50ms
+  first-byte latency for LLM token streaming.
+• Developed a cross-platform Electron desktop application with a React overlay and stealth
+  window capabilities for enterprise compliance monitoring.
+• Created an automated CI/CD pipeline with GitHub Actions + Docker that cut release time from
+  2 days to under 4 hours.
+• Optimised SQL query plans in PostgreSQL, reducing p99 API latency from 820ms to 110ms.
+
+Software Engineering Intern — Bright Systems, Seattle, WA               May 2018 – Aug 2018
+• Built a Python ETL pipeline ingesting 50 GB of daily click-stream data into Redshift.
+• Wrote unit and integration tests (pytest) achieving 94% coverage on the analytics module.
+
+EDUCATION
+B.S. Computer Science — University of Texas at Austin                    May 2019
+GPA: 3.82 / 4.0  |  Dean's List (all semesters)
+Relevant coursework: Operating Systems, Distributed Systems, ML Systems, Algorithms
+
+PROJECTS
+GhostCopilot (personal)  — Electron + FastAPI + Rust stealth AI interview assistant with
+  sub-500ms end-to-end latency using Parakeet ASR, vLLM (Qwen3-8B), and Silero VAD.
+
+PATENTS & PUBLICATIONS
+• "Low-Latency Audio Transcription at Scale" — internal AcmeCorp technical report, 2023.

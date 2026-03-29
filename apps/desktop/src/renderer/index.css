@@ -1,0 +1,6 @@
+/**
+ * apps/desktop/src/renderer/index.css
+ * MOD-02: Entry CSS — forwards to the canonical globals file.
+ * main.tsx imports this file; all real CSS lives in styles/globals.css.
+ */
+@import './styles/globals.css';

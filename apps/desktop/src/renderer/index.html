@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" style="background:transparent;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Content-Security-Policy:
+        - script-src 'self' only (no inline scripts, no eval)
+        - connect-src allows localhost WebSocket + HTTP to orchestrator
+        - No external origins permitted
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        connect-src 'self' ws://localhost:* http://localhost:*;
+        img-src 'self' data:;
+      "
+    />
+    <title>GhostCopilot</title>
+  </head>
+  <!--
+    body: transparent + no overflow so the Electron transparent window
+    shows through correctly with no white/grey box (AC1).
+  -->
+  <body style="margin:0;padding:0;background:transparent;overflow:hidden;">
+    <div id="root" style="width:100%;height:100vh;background:transparent;"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "ghost-copilot",
+  "version": "0.1.0",
+  "description": "Ultra-Low Latency Stealth AI Interview Copilot",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "package": "electron-builder --config electron-builder.config.js",
+    "package:mac": "electron-builder --config electron-builder.config.js --mac",
+    "package:win": "electron-builder --config electron-builder.config.js --win",
+    "package:linux": "electron-builder --config electron-builder.config.js --linux",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node ../../scripts/postinstall.js"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-log": "^5.1.0",
+    "electron-vite": "^2.3.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.4.0"
+  }
+}

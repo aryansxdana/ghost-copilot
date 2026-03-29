@@ -1,0 +1,3 @@
+PLACEHOLDER - Replace with real multi-size Windows ICO file.
+See resources/README.md for generation instructions.
+This file must be a valid Windows Icon (.ico) before running build-all.ps1.

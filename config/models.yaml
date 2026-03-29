@@ -1,0 +1,51 @@
+# GhostCopilot — Model Registry
+# Consumed by the setup wizard and orchestrator at startup.
+
+primary_llm:
+  name: Qwen3-8B
+  hf_id: Qwen/Qwen3-8B
+  quantization: fp8
+  context_length: 131072
+  vram_required_gb: 8
+  recommended: true
+
+fallback_llm_mid:
+  name: Mistral-Small-3 (7B)
+  hf_id: mistralai/Mistral-Small-3.1-24B-Instruct-2503
+  quantization: Q4_K_M
+  context_length: 32768
+  vram_required_gb: 6
+
+fallback_llm_low:
+  name: Phi-4-mini (3.8B)
+  hf_id: microsoft/Phi-4-mini-instruct
+  quantization: Q4_K_M
+  context_length: 128000
+  vram_required_gb: 4
+
+asr_nvidia:
+  name: Parakeet-TDT-0.6B-v3
+  hf_id: nvidia/parakeet-tdt-0.6b-v3
+  rtfx: 3000
+  latency_per_10s_ms: 27
+  wer_percent: 6.32
+  requires_gpu: true
+
+asr_apple:
+  name: parakeet.cpp (Metal)
+  source: https://github.com/Frikallo/parakeet.cpp
+  backend: Metal
+  requires_gpu: false
+  platform: apple_silicon
+
+embedding:
+  name: nomic-embed-text
+  hf_id: nomic-ai/nomic-embed-text-v1.5
+  dimensions: 768
+  size_mb: 90
+
+vision_optional:
+  name: Qwen2-VL-7B
+  hf_id: Qwen/Qwen2-VL-7B-Instruct
+  vram_required_gb: 8
+  note: "Requires separate VRAM from primary LLM (16GB total recommended)"

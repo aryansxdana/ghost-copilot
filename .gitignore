@@ -1,0 +1,56 @@
+# ── Node / Electron ─────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+out/
+*.tsbuildinfo
+
+# ── Rust ────────────────────────────────────────────────────
+target/
+Cargo.lock
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# ── Environment & secrets ────────────────────────────────────
+.env
+.env.local
+config/.env
+
+# ── AI model files (large binaries — download separately) ───
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.tflite
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# ── OS artefacts ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ─────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Docker volumes ──────────────────────────────────────────
+docker/volumes/
+
+# ── Build output ─────────────────────────────────────────────
+dist-electron/
+release/

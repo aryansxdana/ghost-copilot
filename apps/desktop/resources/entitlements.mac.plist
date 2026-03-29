@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    apps/desktop/resources/entitlements.mac.plist
+    MOD-14: macOS hardened-runtime entitlements for GhostCopilot.
+
+    Required for notarisation + direct-DMG distribution.
+    All entries are the minimum set needed for GhostCopilot to function:
+      - JIT / unsigned memory : needed by Python (cffi, numpy, onnxruntime) inside the frozen binary
+      - Microphone            : audio capture for ASR pipeline (IC-06)
+      - Screen recording      : periodic screen capture for vision pipeline (IC-05)
+      - Network client        : local service communication on localhost
+  -->
+
+  <!-- Allow JIT compilation (required by Python interpreter / numpy / onnxruntime) -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+
+  <!-- Allow unsigned executable memory (needed by some Python C extensions) -->
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+
+  <!-- Microphone access — shown to user by macOS on first use -->
+  <key>com.apple.security.device.microphone</key>
+  <true/>
+
+  <!-- Screen recording — required for screen-capturer.ts / MOD-10 -->
+  <key>com.apple.security.screen-recording</key>
+  <true/>
+
+  <!-- Outbound network (localhost services: orchestrator :8000, vLLM :8001, ASR :9000) -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+
+  <!--
+    NOTE: com.apple.security.app-sandbox is intentionally OMITTED.
+    GhostCopilot uses hardened runtime WITHOUT sandbox because:
+      1. The frozen orchestrator binary must spawn sub-processes (Ollama, Docker).
+      2. Audio loopback capture requires system-wide audio access.
+    Distribution is outside the Mac App Store (direct DMG), so sandbox is not required.
+  -->
+</dict>
+</plist>

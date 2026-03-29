@@ -1,0 +1,3 @@
+PLACEHOLDER - Replace with real 1024x1024 PNG source converted to ICNS format.
+See resources/README.md for generation instructions.
+This file must be a valid Apple Icon Image (.icns) before running build-all.sh on macOS.
